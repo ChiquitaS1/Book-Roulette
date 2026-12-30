@@ -242,15 +242,6 @@ const ctx = canvas.getContext("2d");
 let currentRotation = 0;
 let isSpinning = false;
 
-const wheelColors = [
-  "#392b20",
-  "#6d5435",
-  "#211e1b",
-  "#8b7049",
-  "#493b2b",
-  "#a18455",
-];
-
 // DRAW WHEEL
 
 function drawWheel() {
@@ -258,13 +249,30 @@ function drawWheel() {
   const radius = center - 8;
   const segments = 12;
 
+  // GET COLORS FROM THE SELECTED THEME
+
+  const rootStyles = getComputedStyle(document.documentElement);
+
+  const background = rootStyles.getPropertyValue("--background").trim();
+  const text = rootStyles.getPropertyValue("--text").trim();
+  const accent = rootStyles.getPropertyValue("--accent").trim();
+  const button = rootStyles.getPropertyValue("--button").trim();
+  const card = rootStyles.getPropertyValue("--card").trim();
+  const cardLight = rootStyles.getPropertyValue("--card-light").trim();
+
   const wheelColors = [
-    "#171514",
-    "#493b2b",
-    "#211e1b",
-    "#6d5435",
-    "#292420",
-    "#8b7049",
+    background,
+    button,
+    card,
+    accent,
+    cardLight,
+    button,
+    background,
+    accent,
+    card,
+    button,
+    cardLight,
+    accent,
   ];
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -285,16 +293,16 @@ function drawWheel() {
     ctx.fillStyle = wheelColors[i % wheelColors.length];
     ctx.fill();
 
-    ctx.strokeStyle = "#c5a46d";
+    ctx.strokeStyle = accent;
     ctx.lineWidth = 3;
     ctx.stroke();
   }
 
-  // OUTER GOLD RING
+  // OUTER RING
 
   ctx.beginPath();
   ctx.arc(center, center, radius, 0, Math.PI * 2);
-  ctx.strokeStyle = "#c5a46d";
+  ctx.strokeStyle = accent;
   ctx.lineWidth = 6;
   ctx.stroke();
 
@@ -302,15 +310,16 @@ function drawWheel() {
 
   ctx.beginPath();
   ctx.arc(center, center, 55, 0, Math.PI * 2);
-  ctx.fillStyle = "#171514";
+  ctx.fillStyle = background;
   ctx.fill();
-  ctx.strokeStyle = "#c5a46d";
+
+  ctx.strokeStyle = accent;
   ctx.lineWidth = 4;
   ctx.stroke();
 
   // CENTER STAR
 
-  ctx.fillStyle = "#c5a46d";
+  ctx.fillStyle = accent;
   ctx.font = "42px Georgia";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -456,3 +465,142 @@ drawWheel();
 
 document.getElementById("bookSearch").addEventListener("input", renderBooks);
 renderBooks();
+
+// OPEN AND CLOSE CUSTOMIZATION PANEL
+
+const customizeButton = document.getElementById("customizeButton");
+const customizePanel = document.getElementById("customizePanel");
+const closeCustomize = document.getElementById("closeCustomize");
+
+customizeButton.addEventListener("click", function () {
+  customizePanel.style.display = "block";
+});
+
+closeCustomize.addEventListener("click", function () {
+  customizePanel.style.display = "none";
+});
+// READING ROOM THEMES
+
+const themes = {
+  dark: {
+    background: "#171514",
+    text: "#e8dfd0",
+    accent: "#c5a46d",
+    button: "#6d5435",
+  },
+
+  blush: {
+    background: "#241a1e",
+    text: "#f4e4e8",
+    accent: "#d9a6b3",
+    button: "#805765",
+  },
+
+  emerald: {
+    background: "#14201b",
+    text: "#e2eee6",
+    accent: "#9ab89e",
+    button: "#365b47",
+  },
+
+  lavender: {
+    background: "#1e1a27",
+    text: "#eee7f7",
+    accent: "#b9a2d6",
+    button: "#65517f",
+  },
+};
+
+function applyTheme(theme) {
+  document.documentElement.style.setProperty("--background", theme.background);
+
+  document.documentElement.style.setProperty("--text", theme.text);
+  document.documentElement.style.setProperty("--accent", theme.accent);
+  document.documentElement.style.setProperty("--button", theme.button);
+
+  drawWheel();
+}
+
+// Select a preset theme
+
+document.querySelectorAll(".theme-button").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const selectedTheme = themes[button.dataset.theme];
+
+    applyTheme(selectedTheme);
+
+    document.getElementById("backgroundColor").value = selectedTheme.background;
+
+    document.getElementById("textColor").value = selectedTheme.text;
+    document.getElementById("accentColor").value = selectedTheme.accent;
+    document.getElementById("buttonColor").value = selectedTheme.button;
+  });
+});
+// CUSTOM COLOR SELECTORS
+
+const backgroundPicker = document.getElementById("backgroundColor");
+const textPicker = document.getElementById("textColor");
+const accentPicker = document.getElementById("accentColor");
+const buttonPicker = document.getElementById("buttonColor");
+
+// Preview custom colors as they are selected
+
+function previewCustomColors() {
+  applyTheme({
+    background: backgroundPicker.value,
+    text: textPicker.value,
+    accent: accentPicker.value,
+    button: buttonPicker.value,
+  });
+}
+
+backgroundPicker.addEventListener("input", previewCustomColors);
+textPicker.addEventListener("input", previewCustomColors);
+accentPicker.addEventListener("input", previewCustomColors);
+buttonPicker.addEventListener("input", previewCustomColors);
+
+// SAVE CUSTOM COLORS
+
+document.getElementById("saveTheme").addEventListener("click", function () {
+  const customTheme = {
+    background: backgroundPicker.value,
+    text: textPicker.value,
+    accent: accentPicker.value,
+    button: buttonPicker.value,
+  };
+
+  localStorage.setItem("bookRouletteTheme", JSON.stringify(customTheme));
+
+  alert("Your reading room colors have been saved!");
+});
+// RESET TO ORIGINAL DARK LUXURY THEME
+
+document.getElementById("resetTheme").addEventListener("click", function () {
+  const originalTheme = themes.dark;
+
+  applyTheme(originalTheme);
+
+  backgroundPicker.value = originalTheme.background;
+  textPicker.value = originalTheme.text;
+  accentPicker.value = originalTheme.accent;
+  buttonPicker.value = originalTheme.button;
+
+  localStorage.removeItem("bookRouletteTheme");
+
+  alert("Your original Dark Luxury theme has been restored!");
+});
+
+// LOAD SAVED THEME WHEN THE PAGE OPENS
+
+const savedTheme = localStorage.getItem("bookRouletteTheme");
+
+if (savedTheme) {
+  const theme = JSON.parse(savedTheme);
+
+  applyTheme(theme);
+
+  backgroundPicker.value = theme.background;
+  textPicker.value = theme.text;
+  accentPicker.value = theme.accent;
+  buttonPicker.value = theme.button;
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Roulette</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="reading-room">
+      <h1>Book Roulette</h1>
+      <p class="subtitle">A little mystery in every read.</p>
+
+      <section class="roulette-section">
+        <h2>What Should I Read Next?</h2>
+
+        <div class="wheel-container">
+          <div class="wheel-pointer"></div>
+          <canvas id="bookWheel" width="500" height="500"></canvas>
+        </div>
+
+        <button id="spinButton">Spin the Wheel</button>
+
+        <div id="selectedBook">Your next read awaits...</div>
+      </section>
+
+      <div class="book-stats">
+        <div class="stat-card">
+          <p>MY BOOKS</p>
+          <h3 id="unreadCount">0</h3>
+        </div>
+
+        <div class="stat-card">
+          <p>BOOKS READ</p>
+          <h3 id="readCount">0</h3>
+        </div>
+      </div>
+
+      <section class="book-section">
+        <h2>My Books</h2>
+
+        <form id="bookForm">
+          <input
+            type="text"
+            id="bookTitle"
+            placeholder="Enter book title"
+            required
+          />
+          <input type="text" id="bookAuthor" placeholder="Enter author" />
+          <button type="submit">Add Book</button>
+        </form>
+
+        <div class="import-section">
+          <p>Already have a library?</p>
+          <label for="libibFile">Import a Book List (CSV)</label>
+          <input type="file" id="libibFile" accept=".csv" />
+        </div>
+        <input
+          type="text"
+          id="bookSearch"
+          placeholder="Search by book title or author..."
+        />
+        <div id="bookList"></div>
+      </section>
+
+      <section class="completed-section">
+        <h2>Completed Books</h2>
+        <div id="completedList"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

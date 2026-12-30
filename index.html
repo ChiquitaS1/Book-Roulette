@@ -8,8 +8,53 @@
   </head>
   <body>
     <main class="reading-room">
-      <h1>Book Roulette</h1>
-      <p class="subtitle">A little mystery in every read.</p>
+  <h1>Book Roulette</h1>
+  <p class="subtitle">A little mystery in every read.</p>
+
+  <button id="customizeButton" class="customize-button">
+    ✦ Customize Your Reading Room
+  </button>
+
+  <div id="customizePanel" class="customize-panel">
+    <div class="customize-content">
+      <button id="closeCustomize" class="close-customize">×</button>
+
+      <h2>Customize Your Reading Room</h2>
+      <p>Make this space your own.</p>
+
+      <h3>Choose a Theme</h3>
+
+      <div class="theme-options">
+        <button class="theme-button" data-theme="dark">Dark Luxury</button>
+        <button class="theme-button" data-theme="blush">Soft Blush</button>
+        <button class="theme-button" data-theme="emerald">Emerald Elegance</button>
+        <button class="theme-button" data-theme="lavender">Lavender Dreams</button>
+      </div>
+
+      <h3>Choose Your Colors</h3>
+
+      <label>Background
+        <input type="color" id="backgroundColor" value="#171514">
+      </label>
+
+      <label>Text
+        <input type="color" id="textColor" value="#e8dfd0">
+      </label>
+
+      <label>Accent
+        <input type="color" id="accentColor" value="#c5a46d">
+      </label>
+
+      <label>Buttons
+        <input type="color" id="buttonColor" value="#6d5435">
+      </label>
+
+      <button id="saveTheme">Save My Colors</button>
+      <button id="resetTheme">Reset to Original</button>
+    </div>
+  </div>
+
+  <section class="roulette-section">
 
       <section class="roulette-section">
         <h2>What Should I Read Next?</h2>
